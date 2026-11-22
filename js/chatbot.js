@@ -28,22 +28,22 @@ document.addEventListener('DOMContentLoaded', function() {
       "How does Eleah use Python at TMHCC?"
     ],
     javascriptQuestions: [
-      "Tell me about Budget Buddy",
-      "Tell me about Caffeinate Me"
+      "Tell me about Caffeinate Me",
+      "Tell me about PawLog",
+      "Tell me about Study Spot Finder"
     ],
     reactQuestions: [
-      "Tell me about DisputeIQ",
-      "Tell me about Budget Buddy"
+      "Tell me about Budget Buddy",
+      "Tell me about PawLog"
     ],
     apiQuestions: [
       "Github for Skillz Hunter?",
       "Why Eleah likes to consume APIs?"
     ],
     fullStackQuestions: [
-      "Tell me about DisputeIQ",
-      "Tell me about Budget Buddy",
-      "Tell me about Caffeinate Me",
-      "Tell me about Drag Queen Collector"
+      "Tell me about Drag Queen Collector",
+      "Tell me about PawLog",
+      "Tell me about Study Spot Finder"
     ],
     projects: [
       {
@@ -52,6 +52,20 @@ document.addEventListener('DOMContentLoaded', function() {
         features: ['Anthropic Claude API', 'LLM-powered extraction', 'Prompt Engineering', 'PDF Processing', 'Gradient Boosted Classification'],
         github: 'https://github.com/EleahBurman/disputeiq',
         deployed: 'https://disputeiq-zeta.vercel.app'
+      },
+            {
+        name: 'PawLog',
+        languages: ['JavaScript', 'React', 'Node.js', 'Express', 'MongoDB'],
+        features: ['Logistic Regression from Scratch', 'Gradient Descent', 'Health Alerts', 'Retrains from User Feedback', 'Passport Authentication'],
+        github: 'https://github.com/BryanSJamesDev/pawlog',
+        deployed: 'https://pawlog-c6n1.onrender.com/'
+      },
+      {
+        name: 'Study Spot Finder',
+        languages: ['JavaScript', 'Node.js', 'Express', 'MongoDB'],
+        features: ['KNN Recommender from Scratch', 'Match Explanations', 'Interactive Leaflet Map', 'Spot Filters'],
+        github: 'https://github.com/BryanSJamesDev/study-spot-finder',
+        deployed: 'https://study-spot-finder.onrender.com/'
       },
       {
         name: 'ClinicalNote AI',
@@ -479,6 +493,33 @@ document.addEventListener('DOMContentLoaded', function() {
       response += `Features include: ${project.features.join(', ')}. `;
       response += `<a href="${project.github}" target="_blank">View on GitHub</a> | `;
       response += `<a href="${project.deployed}" target="_blank">Live Demo</a>`;
+      return response;
+    }
+        // PawLog
+    if (message.includes('pawlog') || message.includes('paw log')) {
+      const project = portfolioData.projects.find(p => p.name === 'PawLog');
+      let response = `${project.name} is a pet health tracker built with ${project.languages.join(', ')}. Eleah wrote a logistic regression model from scratch in JavaScript with no ML libraries. It reached about 95% test accuracy and flags when a pet might be getting sick. Built as a two-person team. `;
+      response += `Features include: ${project.features.join(', ')}. `;
+      response += `<a href="${project.github}" target="_blank">View on GitHub</a> | `;
+      response += `<a href="${project.deployed}" target="_blank">Live Demo</a>`;
+
+      // Show the other full-stack options
+      addFilteredQuickQuestionButtons('fullStackQuestions', 'Tell me about PawLog');
+
+      return response;
+    }
+
+    // Study Spot Finder
+    if (message.includes('study spot')) {
+      const project = portfolioData.projects.find(p => p.name === 'Study Spot Finder');
+      let response = `${project.name} helps students find campus study spots, built with ${project.languages.join(', ')}. Eleah wrote a k-nearest neighbors recommender from scratch that suggests similar spots and explains each match. Built as a two-person team. `;
+      response += `Features include: ${project.features.join(', ')}. `;
+      response += `<a href="${project.github}" target="_blank">View on GitHub</a> | `;
+      response += `<a href="${project.deployed}" target="_blank">Live Demo</a>`;
+
+      // Show the other full-stack options
+      addFilteredQuickQuestionButtons('fullStackQuestions', 'Tell me about Study Spot Finder');
+
       return response;
     }
     // Default response
