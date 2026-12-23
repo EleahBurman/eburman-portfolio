@@ -26,6 +26,15 @@ const availableKeywords = [
   'PostgreSQL',
   'Django',
   'Amazon Web Services',
+  'Anastasia',
+  'vLLM',
+  'Podman',
+  'UBI',
+  'FastAPI',
+  'TypeScript',
+  'Tailwind',
+  'LLM',
+  'Guardrails',
 ];
 
 const resultsBox = document.querySelector(".result-box");
@@ -97,7 +106,7 @@ function search() {
 // Function to count the number of results
 function getNumResults(keyword) {
   const elementsToSearch = document.querySelectorAll(".about-text, .work-text, .awards-text, .full-description, .new-project-description");
-  const imageElementsToSearch = document.querySelectorAll(".scroll, .badge, .languages, .screenshot, .column-icon");
+  const imageElementsToSearch = document.querySelectorAll(".scroll, .badge, .languages, .screenshot, .new-screenshot, .column-icon");
 
   let count = 0;
 
@@ -131,7 +140,7 @@ let currentHighlightedIndex = -1;
 let matchedElements = [];
 
 function searchImage(keyword) {
-  const elementsToSearch = document.querySelectorAll(".scroll, .badge, .languages, .screenshot, .column-icon");
+  const elementsToSearch = document.querySelectorAll(".scroll, .badge, .languages, .screenshot, .new-screenshot, .column-icon");
 
   // Reset the list of matched elements when a new search is performed
   matchedElements = [];

@@ -18,10 +18,11 @@ document.addEventListener('DOMContentLoaded', function() {
   // Portfolio data for the chatbot to use
   const portfolioData = {
     languages: ['JavaScript', 'Python', 'Java', 'HTML', 'CSS'],
-    frameworks: ['React', 'Node.js', 'Express', 'Django'],
+    frameworks: ['React', 'Node.js', 'Express', 'Django', 'FastAPI'],
     databases: ['MongoDB', 'PostgreSQL'],
-    tools: ['Docker', 'Git', 'VS Code', 'AWS', 'Azure', 'JWT', 'MUI', 'Vite'],
+    tools: ['Docker', 'Podman', 'vLLM', 'Git', 'VS Code', 'AWS', 'Azure', 'JWT', 'MUI', 'Vite', 'Tailwind'],
     pythonQuestions: [
+      "Tell me about Anastasia",
       "Tell me about DisputeIQ",
       "Tell me about Drag Queen Collector",
       "How does Eleah use Python day-to-day?",
@@ -33,6 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "Tell me about Study Spot Finder"
     ],
     reactQuestions: [
+      "Tell me about Anastasia",
       "Tell me about Budget Buddy",
       "Tell me about PawLog"
     ],
@@ -41,11 +43,19 @@ document.addEventListener('DOMContentLoaded', function() {
       "Why Eleah likes to consume APIs?"
     ],
     fullStackQuestions: [
+      "Tell me about Anastasia",
       "Tell me about Drag Queen Collector",
       "Tell me about PawLog",
       "Tell me about Study Spot Finder"
     ],
     projects: [
+      {
+        name: 'Anastasia',
+        languages: ['Python', 'React', 'TypeScript', 'FastAPI'],
+        features: ['vLLM Model Serving', 'OpenAI-compatible API', 'Podman + Red Hat UBI Container', 'Input and Output Safety Guardrails', 'LLM Evals and LLM-as-Judge', 'Feedback Loop', 'Rate Limiting'],
+        github: 'https://github.com/EleahBurman/vllm-chat-demo',
+        deployed: 'https://anastasia-jr6v.onrender.com/'
+      },
       {
         name: 'DisputeIQ',
         languages: ['Python', 'React', 'FastAPI', 'LightGBM'],
@@ -53,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function() {
         github: 'https://github.com/EleahBurman/disputeiq',
         deployed: 'https://disputeiq-zeta.vercel.app'
       },
-            {
+      {
         name: 'PawLog',
         languages: ['JavaScript', 'React', 'Node.js', 'Express', 'MongoDB'],
         features: ['Logistic Regression from Scratch', 'Gradient Descent', 'Health Alerts', 'Retrains from User Feedback', 'Passport Authentication'],
@@ -120,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
       "What languages does Eleah code in?",
       "Which projects use APIs?",
       "What projects are full-stack?",
+      "Tell me about Anastasia",
       "Tell me about DisputeIQ",
       "Show me all GitHub links"
     ]);
@@ -405,7 +416,8 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // GitHub for specific projects
     if (message.toLowerCase().includes('github for skillz hunter')) {
-      return `<a href="${portfolioData.projects[0].github}" target="_blank">Check out the Skillz Hunter project on GitHub</a>`;
+      const project = portfolioData.projects.find(p => p.name === 'Skillz Hunter');
+      return `<a href="${project.github}" target="_blank">Check out the Skillz Hunter project on GitHub</a>`;
     }
     
     
@@ -522,6 +534,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
       return response;
     }
+
+    // Anastasia
+    if (message.includes('anastasia')) {
+      const project = portfolioData.projects.find(p => p.name === 'Anastasia');
+      let response = `${project.name} is a comedy chatbot that gives terrible relationship advice, built to explore the open-source AI serving stack Red Hat works on. It serves an open model with vLLM behind a FastAPI backend, with a React and Tailwind frontend shipped in one rootless Podman container on Red Hat UBI images. Safety checks run on both the user's message and the model's reply, and an eval harness with an LLM judge measures quality. `;
+      response += `Features include: ${project.features.join(', ')}. `;
+      response += `<a href="${project.github}" target="_blank">View on GitHub</a> | `;
+      response += `<a href="${project.deployed}" target="_blank">Live Demo</a>`;
+
+      // Show the other full-stack options
+      addFilteredQuickQuestionButtons('fullStackQuestions', 'Tell me about Anastasia');
+
+      return response;
+    }
+
     // Default response
     return `I can tell you about Eleah's coding skills and projects. Try asking about:
     <ul>
@@ -531,6 +558,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <li>What projects use Java?</li>
       <li>What projects are full-stack?</li>
       <li>Which projects use APIs?</li>
+      <li>Tell me about Anastasia</li>
       <li>Tell me about the Skillz Hunter project</li>
       <li>Show me GitHub links</li>
     </ul>`;

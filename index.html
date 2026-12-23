@@ -51,7 +51,9 @@
         <span class="nav-text">  Projects</span>
         <i class="fas fa-chevron-down arrow"></i>
       </a>
-      <div class="projects-dropdown-content">      
+      <div class="projects-dropdown-content">
+        <!-- Anastasia -->
+        <a href="https://anastasia-jr6v.onrender.com/" target="_blank">Anastasia</a>      
         <!-- DisputeIQ -->
         <a href="https://disputeiq-zeta.vercel.app" target="_blank">DisputeIQ</a>
         <!-- PawLog -->
@@ -175,9 +177,51 @@
           </div>
         </div>
       </div>
-      
-    <!-- DisputeIQ -->
+    
+        <!-- Anastasia -->
     <div class="project-card first-card">
+      <div class="newproject">
+        <div class="new-title first-title">
+          <div class="new-column">
+            <a class="new-project-link project-github" href="https://github.com/EleahBurman/vllm-chat-demo" target="_blank">
+              <img src="./assets/images/icons/github-icon.png" class="github-project-img" alt="github icon">
+            </a>
+          </div>
+          <div class="new-column">
+            <a class="new-project-link new-project-card-title" href="https://anastasia-jr6v.onrender.com/" target="_blank">Anastasia</a>
+          </div>
+        </div>
+
+        <div class="new-row">
+          <div class="new-column column-bg">
+            <a href="https://www.python.org/doc/"><img src="./assets/images/icons/python-icon.png" alt="python icon" class="column-icon python-icon first-project-icon"></a>
+            <a href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Client-side_JavaScript_frameworks/React_getting_started"><img src="./assets/images/icons/react-big-icon.png" alt="react icon" class="column-icon react-icon"></a>
+          </div>
+          <div class="new-column">
+            <div class="lightbox-container" src="assets/images/anastasia-ss.png">
+              <img class="new-screenshot" src="assets/images/anastasia-ss.png" alt="Anastasia" onclick="openLightbox(this)">
+              <div class="icon-container">
+                <i class="fas fa-plus"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-description">
+        <div class="partial-description">
+          &#10148; A comedy chatbot that gives terrible relationship advice, built to explore the open-source AI serving stack with vLLM, safety guardrails, and LLM evaluation.
+        </div>
+        <div class="full-description">
+          &#10148; Anastasia is a comedy chatbot  that gives terrible relationship advice, built to explore the open-source AI serving stack. Runs Qwen locally with vLLM behind a FastAPI backend, with a React and Tailwind frontend shipped in one rootless Podman container through a two-stage Red Hat UBI build. Safety guardrails check both user messages and model replies, an eval harness and an LLM-as-judge measure quality, and a feedback loop turns liked replies into examples. Deployed on Render with a hosted model API, a per-visitor rate limit, and 222 tests.
+        </div>
+        <button class="read-more">Read More &#9660;</button>
+      </div>
+    </div>
+    <!-- End of Anastasia -->
+
+    <!-- DisputeIQ -->
+    <div class="project-card">
       <div class="newproject">
         <div class="new-title first-title">
           <div class="new-column">
@@ -603,6 +647,10 @@
         <a href="https://mui.com/"><img src="https://img.shields.io/badge/MUI-%230081CB.svg?style=for-the-badge&logo=mui&logoColor=white" class="badge tools" alt="MUI badge"></a>
         <a href="https://code.visualstudio.com/docs"><img src="https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white" class="badge tools" alt="VSCode Visual Studio Code badge"></a>
         <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTML5"><img src="https://img.shields.io/badge/html5-E34F26?logo=html5&logoColor=white&style=for-the-badge" class="badge languages" alt="HTML5 badge"></a>
+        <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" class="badge languages" alt="FastAPI badge"></a>
+        <a href="https://www.typescriptlang.org/docs/"><img src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white" class="badge languages" alt="TypeScript badge"></a>
+        <a href="https://tailwindcss.com/docs"><img src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" class="badge languages" alt="Tailwind CSS badge"></a>
+        <a href="https://docs.podman.io/"><img src="https://img.shields.io/badge/podman-892CA0?style=for-the-badge&logo=podman&logoColor=white" class="badge tools" alt="Podman badge"></a>
       </div>
     </section>
     
